@@ -9,6 +9,7 @@
     - !<own> 462c2dcb-0926-4ee0-a5f2-dfdd33c93458
     - !<own> 57532e36-490f-4cea-9fd4-37f43e89959c
     - !<own> 34b9f9ba-895e-44b7-aee1-0f70f0fd9d33
+    - !<own> ad579928-79ab-4b79-9595-8fc2c2ae4091
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - |
@@ -3112,6 +3113,22 @@
     []
   Components:
     - !<own> 39066962-b75f-4c95-b238-b746ebe64714
+- !<ScriptComponent/597426c3-ce22-4e7d-9330-2ee3ee3feacf>
+  PrefabRemaps:
+    []
+  Name: CompassManager
+  Enabled: true
+  ScriptAsset: !<reference> e0aa08fc-67a6-49d2-b1c1-8f9c075949b3
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/5adc098c-c4a4-490c-8051-a703650d5e5c>
   PrefabRemaps:
     []
@@ -5608,6 +5625,21 @@
     - !<own> df3d2dc9-b321-495b-a941-33c3b9e2aa59
   Components:
     - !<own> 066ccc18-da62-481a-94fd-5afd3a0e8ba2
+- !<SceneObject/ad579928-79ab-4b79-9595-8fc2c2ae4091>
+  PrefabRemaps:
+    []
+  Name: CompassManager
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 597426c3-ce22-4e7d-9330-2ee3ee3feacf
 - !<Skin/ad60f2dc-8887-47bd-b80d-0e6fa951c61f>
   PrefabRemaps:
     []
