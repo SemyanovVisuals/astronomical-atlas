@@ -1,8 +1,8 @@
 studioVersion:
   major: 5
   minor: 15
-  patch: 2
-  build: 25120806
+  patch: 3
+  build: 26011319
   type: Public
 coreVersion: 330
 clientVersion: 13.60
@@ -13,7 +13,7 @@ metaInfo:
     []
   tags:
     []
-  lensName: ThrowLab
+  lensName: AstronomicalAtlas
   lensDescriptors:
     - GEN_AI_ICON
   lensApplicability:
