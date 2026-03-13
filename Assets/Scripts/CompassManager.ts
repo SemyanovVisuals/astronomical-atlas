@@ -1,53 +1,77 @@
 require('LensStudio:RawLocationModule');
+import {
+  Body,
+  Observer,
+  Equator,
+  Horizon,
+} from './astronomy';
 
 @component
 export class CompassManager extends BaseScriptComponent {
-  latitude: number;
-  longitude: number;
-  altitude: number;
-  horizontalAccuracy: number;
-  verticalAccuracy: number;
-  timestamp: Date;
-  locationSource: string;
+  latitude: number | undefined;
+  longitude: number | undefined;
+  altitude: number | undefined;
+  horizontalAccuracy: number | undefined;
+  verticalAccuracy: number | undefined;
+  timestamp: Date | undefined;
+  locationSource: string | undefined;
 
   private repeatUpdateUserLocation: DelayedCallbackEvent;
   private locationService: LocationService;
-  onAwake() {
-    this.createEvent('OnStartEvent').bind(() => {
-      this.createAndLogLocationAndHeading();
-    });
 
+  onAwake() {
     this.repeatUpdateUserLocation = this.createEvent('DelayedCallbackEvent');
     this.repeatUpdateUserLocation.bind(() => {
-      // Get users location.
+      if (!this.locationService) {
+        print('Location service not initialized.');
+        return;
+      }
+
       this.locationService.getCurrentPosition(
-        function (geoPosition) {
-          //Check if location coordinates have been updated based on timestamp
+        (geoPosition) => {
+          // Print immediately when callback fires
+          print('Location callback received');
+          print('lat: ' + geoPosition.latitude);
+          print('long: ' + geoPosition.longitude);
+
+          const newTimestamp = new Date(geoPosition.timestamp);
+
+          // Update stored values
           if (
             this.timestamp === undefined ||
-            this.timestamp.getTime() != geoPosition.timestamp.getTime()
+            this.timestamp.getTime() !== newTimestamp.getTime()
           ) {
             this.latitude = geoPosition.latitude;
             this.longitude = geoPosition.longitude;
             this.horizontalAccuracy = geoPosition.horizontalAccuracy;
             this.verticalAccuracy = geoPosition.verticalAccuracy;
-            print('long: ' + this.longitude);
-            print('lat: ' + this.latitude);
-            if (geoPosition.altitude != 0) {
+
+            if (
+              geoPosition.altitude !== undefined &&
+              geoPosition.altitude !== null &&
+              geoPosition.altitude !== 0
+            ) {
               this.altitude = geoPosition.altitude;
               print('altitude: ' + this.altitude);
             }
-            this.timestamp = geoPosition.timestamp;
+
+            this.timestamp = newTimestamp;
           }
         },
-        function (error) {
-          print(error);
+        (error) => {
+          print('Location error: ' + error);
         }
       );
-      // Acquire next location update in 1 second, increase this value if required for AR visualisation purposes such as 0.5 or 0.1 seconds
+
+      // Request next update in 1 second
       this.repeatUpdateUserLocation.reset(1.0);
     });
+
+    this.createEvent('OnStartEvent').bind(() => {
+      this.createAndLogLocationAndHeading();
+    });
   }
+
   createAndLogLocationAndHeading() {
     // Create location handler
     this.locationService = GeoLocation.createLocationService();
@@ -56,21 +80,24 @@ export class CompassManager extends BaseScriptComponent {
     this.locationService.accuracy = GeoLocationAccuracy.Navigation;
 
     // Acquire heading orientation updates
-    var onOrientationUpdate = function (northAlignedOrientation) {
-      //Providing 3DoF north aligned rotation in quaternion form
-      let heading = GeoLocation.getNorthAlignedHeading(northAlignedOrientation);    // TODO: key vector
+    const onOrientationUpdate = (northAlignedOrientation) => {
+      const heading =
+        GeoLocation.getNorthAlignedHeading(northAlignedOrientation);
       print('Heading orientation: ' + heading.toFixed(3));
-      // Convert to a 2DoF rotation for plane rendering purposes
-      var rotation = (heading * Math.PI) / 180;
-      print(
-        'Screen transform rotation: ' + quat.fromEulerAngles(0, 0, rotation)
-      );
+
+      const rotation = (heading * Math.PI) / 180;
+      // print('Screen transform rotation: ' + quat.fromEulerAngles(0, 0, rotation));
     };
+
     this.locationService.onNorthAlignedOrientationUpdate.add(
       onOrientationUpdate
     );
 
-    // Acquire next location immediately with zero delay
+    // Request first location immediately
     this.repeatUpdateUserLocation.reset(0.0);
+  }
+
+  onUpdate() {
+    print("test")
   }
 }
