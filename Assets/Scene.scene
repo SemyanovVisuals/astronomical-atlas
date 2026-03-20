@@ -3116,7 +3116,7 @@
 - !<ScriptComponent/597426c3-ce22-4e7d-9330-2ee3ee3feacf>
   PrefabRemaps:
     []
-  Name: CompassManager
+  Name: GeoSensorManager
   Enabled: true
   ScriptAsset: !<reference> e0aa08fc-67a6-49d2-b1c1-8f9c075949b3
   ScriptInputsDefault:
@@ -5628,7 +5628,7 @@
 - !<SceneObject/ad579928-79ab-4b79-9595-8fc2c2ae4091>
   PrefabRemaps:
     []
-  Name: CompassManager
+  Name: GeoSensorManager
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>

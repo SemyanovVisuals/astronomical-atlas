@@ -33,6 +33,7 @@ export class CompassManager extends BaseScriptComponent {
           print('Location callback received');
           print('lat: ' + geoPosition.latitude);
           print('long: ' + geoPosition.longitude);
+          print('alt: ' + geoPosition.altitude);
 
           const newTimestamp = new Date(geoPosition.timestamp);
 
@@ -43,18 +44,9 @@ export class CompassManager extends BaseScriptComponent {
           ) {
             this.latitude = geoPosition.latitude;
             this.longitude = geoPosition.longitude;
+            this.altitude = geoPosition.altitude;
             this.horizontalAccuracy = geoPosition.horizontalAccuracy;
             this.verticalAccuracy = geoPosition.verticalAccuracy;
-
-            if (
-              geoPosition.altitude !== undefined &&
-              geoPosition.altitude !== null &&
-              geoPosition.altitude !== 0
-            ) {
-              this.altitude = geoPosition.altitude;
-              print('altitude: ' + this.altitude);
-            }
-
             this.timestamp = newTimestamp;
           }
         },
@@ -95,9 +87,5 @@ export class CompassManager extends BaseScriptComponent {
 
     // Request first location immediately
     this.repeatUpdateUserLocation.reset(0.0);
-  }
-
-  onUpdate() {
-    print("test")
   }
 }
