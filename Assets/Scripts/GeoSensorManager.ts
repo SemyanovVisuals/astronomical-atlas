@@ -7,7 +7,7 @@ import {
 } from './astronomy';
 
 @component
-export class CompassManager extends BaseScriptComponent {
+export class GeoSensorManager extends BaseScriptComponent {
   latitude: number | undefined;
   longitude: number | undefined;
   altitude: number | undefined;
@@ -19,6 +19,46 @@ export class CompassManager extends BaseScriptComponent {
   private repeatUpdateUserLocation: DelayedCallbackEvent;
   private locationService: LocationService;
 
+  private logSunHorizontalPosition() {
+    if (
+      this.latitude === undefined ||
+      this.longitude === undefined ||
+      this.timestamp === undefined
+    ) {
+      print('Sun calc skipped: location/time not ready.');
+      return;
+    }
+
+    const observer = new Observer(
+      this.latitude,
+      this.longitude,
+      this.altitude ?? 0 // meters
+    );
+
+    const time = this.timestamp;
+
+    // Step 1: get Sun RA/Dec for this observer and time
+    const sunEqu = Equator(
+      Body.Sun,
+      time,
+      observer,
+      true,  // ofdate=true: needed before Horizon
+      true   // aberration=true
+    );
+
+    // Step 2: convert RA/Dec -> azimuth/altitude
+    const sunHor = Horizon(
+      time,
+      observer,
+      sunEqu.ra,
+      sunEqu.dec,
+      'normal' // optional atmospheric refraction
+    );
+
+    print('Sun azimuth: ' + sunHor.azimuth.toFixed(3));
+    print('Sun altitude: ' + sunHor.altitude.toFixed(3));
+  }
+
   onAwake() {
     this.repeatUpdateUserLocation = this.createEvent('DelayedCallbackEvent');
     this.repeatUpdateUserLocation.bind(() => {
@@ -29,7 +69,6 @@ export class CompassManager extends BaseScriptComponent {
 
       this.locationService.getCurrentPosition(
         (geoPosition) => {
-          // Print immediately when callback fires
           print('Location callback received');
           print('lat: ' + geoPosition.latitude);
           print('long: ' + geoPosition.longitude);
@@ -37,7 +76,6 @@ export class CompassManager extends BaseScriptComponent {
 
           const newTimestamp = new Date(geoPosition.timestamp);
 
-          // Update stored values
           if (
             this.timestamp === undefined ||
             this.timestamp.getTime() !== newTimestamp.getTime()
@@ -48,6 +86,8 @@ export class CompassManager extends BaseScriptComponent {
             this.horizontalAccuracy = geoPosition.horizontalAccuracy;
             this.verticalAccuracy = geoPosition.verticalAccuracy;
             this.timestamp = newTimestamp;
+
+            this.logSunHorizontalPosition();
           }
         },
         (error) => {
@@ -55,7 +95,6 @@ export class CompassManager extends BaseScriptComponent {
         }
       );
 
-      // Request next update in 1 second
       this.repeatUpdateUserLocation.reset(1.0);
     });
 
@@ -65,27 +104,19 @@ export class CompassManager extends BaseScriptComponent {
   }
 
   createAndLogLocationAndHeading() {
-    // Create location handler
     this.locationService = GeoLocation.createLocationService();
-
-    // Set the accuracy
     this.locationService.accuracy = GeoLocationAccuracy.Navigation;
 
-    // Acquire heading orientation updates
     const onOrientationUpdate = (northAlignedOrientation) => {
       const heading =
         GeoLocation.getNorthAlignedHeading(northAlignedOrientation);
       print('Heading orientation: ' + heading.toFixed(3));
-
-      const rotation = (heading * Math.PI) / 180;
-      // print('Screen transform rotation: ' + quat.fromEulerAngles(0, 0, rotation));
     };
 
     this.locationService.onNorthAlignedOrientationUpdate.add(
       onOrientationUpdate
     );
 
-    // Request first location immediately
     this.repeatUpdateUserLocation.reset(0.0);
   }
 }
