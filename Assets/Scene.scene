@@ -10,6 +10,7 @@
     - !<own> 57532e36-490f-4cea-9fd4-37f43e89959c
     - !<own> 34b9f9ba-895e-44b7-aee1-0f70f0fd9d33
     - !<own> ad579928-79ab-4b79-9595-8fc2c2ae4091
+    - !<own> 116f68c7-a20e-4349-a6d2-def6d51015b8
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - |
@@ -442,6 +443,26 @@
     ring-3_end_end_end: !<reference> a142fd3e-23fc-4608-9486-f08810856605
     thumb-3_end_end_end_end: !<reference> 41e9337b-20f2-4db8-8cff-f62f44f016e2
     pinky-3_end_end: !<reference> a3e48c40-1613-457e-9834-c8d690d8d8b5
+- !<RenderMeshVisual/096713ab-c7aa-47fe-9636-82ca25d63e73>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 1016d454-ed83-47f2-9647-21dc5b5edc3c
+  Mesh: !<reference> c73a3402-321c-404e-8709-e44a98035393
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/0a6e37cf-c65f-49a4-91e6-ec87f2752085>
   PrefabRemaps:
     []
@@ -562,6 +583,21 @@
     - !<own> 04dd91b6-2460-4988-b21e-d26194603fcf
   Components:
     []
+- !<SceneObject/116f68c7-a20e-4349-a6d2-def6d51015b8>
+  PrefabRemaps:
+    []
+  Name: NorthLine
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -50.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 096713ab-c7aa-47fe-9636-82ca25d63e73
 - !<SceneObject/12eeb8c4-2481-4a15-9d8a-6c47845089ff>
   PrefabRemaps:
     []
