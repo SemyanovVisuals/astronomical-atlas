@@ -2403,7 +2403,7 @@
   PrefabRemaps:
     []
   Name: ScoreBoard
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 6.644608, z: -270.000000}
@@ -5226,7 +5226,7 @@
   PrefabRemaps:
     []
   Name: ToolPicker
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: -35.000000, z: -60.000000}

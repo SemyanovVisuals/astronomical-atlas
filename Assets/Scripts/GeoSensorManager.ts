@@ -8,115 +8,121 @@ import {
 
 @component
 export class GeoSensorManager extends BaseScriptComponent {
-  latitude: number | undefined;
-  longitude: number | undefined;
-  altitude: number | undefined;
-  horizontalAccuracy: number | undefined;
-  verticalAccuracy: number | undefined;
-  timestamp: Date | undefined;
-  locationSource: string | undefined;
+  private latitude: number | undefined;
+  private longitude: number | undefined;
+  private altitude: number | undefined;
+  private horizontalAccuracy: number | undefined;
+  private verticalAccuracy: number | undefined;
+  private timestamp: Date | undefined;
+
+  private headingDegrees: number | undefined;
+  private sunAzimuth: number | undefined;
+  private sunAltitude: number | undefined;
 
   private repeatUpdateUserLocation: DelayedCallbackEvent;
+  private repeatUpdateSky: DelayedCallbackEvent;
   private locationService: LocationService;
+  private isLocationRequestInFlight: boolean = false;
 
-  private logSunHorizontalPosition() {
+  onAwake() {
+    this.repeatUpdateUserLocation = this.createEvent('DelayedCallbackEvent');
+    this.repeatUpdateSky = this.createEvent('DelayedCallbackEvent');
+
+    this.repeatUpdateUserLocation.bind(() => {
+      this.requestLocation();
+    });
+
+    this.repeatUpdateSky.bind(() => {
+      this.updateSky();
+      this.repeatUpdateSky.reset(10.0); // recompute sky every 10 sec
+    });
+
+    this.createEvent('OnStartEvent').bind(() => {
+      this.initializeLocationAndHeading();
+    });
+  }
+
+  private initializeLocationAndHeading() {
+    this.locationService = GeoLocation.createLocationService();
+    this.locationService.accuracy = GeoLocationAccuracy.Navigation;
+
+    this.locationService.onNorthAlignedOrientationUpdate.add(
+      (northAlignedOrientation) => {
+        this.headingDegrees =
+          GeoLocation.getNorthAlignedHeading(northAlignedOrientation);
+      }
+    );
+
+    this.repeatUpdateUserLocation.reset(0.0);
+    this.repeatUpdateSky.reset(0.0);
+  }
+
+  private requestLocation() {
+    if (!this.locationService) {
+      print('Location service not initialized.');
+      this.repeatUpdateUserLocation.reset(1.0);
+      return;
+    }
+
+    if (this.isLocationRequestInFlight) {
+      this.repeatUpdateUserLocation.reset(1.0);
+      return;
+    }
+
+    this.isLocationRequestInFlight = true;
+
+    this.locationService.getCurrentPosition(
+      (geoPosition) => {
+        this.isLocationRequestInFlight = false;
+
+        const newTimestamp = new Date(geoPosition.timestamp);
+
+        const isNewFix =
+          this.timestamp === undefined ||
+          this.timestamp.getTime() !== newTimestamp.getTime();
+
+        if (isNewFix) {
+          this.latitude = geoPosition.latitude;
+          this.longitude = geoPosition.longitude;
+          this.altitude = geoPosition.altitude;
+          this.horizontalAccuracy = geoPosition.horizontalAccuracy;
+          this.verticalAccuracy = geoPosition.verticalAccuracy;
+          this.timestamp = newTimestamp;
+        }
+
+        this.repeatUpdateUserLocation.reset(1.0);
+      },
+      (error) => {
+        this.isLocationRequestInFlight = false;
+        print('Location error: ' + error);
+        this.repeatUpdateUserLocation.reset(1.0);
+      }
+    );
+  }
+
+  private updateSky() {
     if (
       this.latitude === undefined ||
-      this.longitude === undefined ||
-      this.timestamp === undefined
+      this.longitude === undefined
     ) {
-      print('Sun calc skipped: location/time not ready.');
       return;
     }
 
     const observer = new Observer(
       this.latitude,
       this.longitude,
-      this.altitude ?? 0 // meters
+      this.altitude ?? 0
     );
 
-    const time = this.timestamp;
+    const time = new Date();
 
-    // Step 1: get Sun RA/Dec for this observer and time
-    const sunEqu = Equator(
-      Body.Sun,
-      time,
-      observer,
-      true,  // ofdate=true: needed before Horizon
-      true   // aberration=true
-    );
+    const sunEqu = Equator(Body.Sun, time, observer, true, true);
+    const sunHor = Horizon(time, observer, sunEqu.ra, sunEqu.dec, 'normal');
 
-    // Step 2: convert RA/Dec -> azimuth/altitude
-    const sunHor = Horizon(
-      time,
-      observer,
-      sunEqu.ra,
-      sunEqu.dec,
-      'normal' // optional atmospheric refraction
-    );
+    this.sunAzimuth = sunHor.azimuth;
+    this.sunAltitude = sunHor.altitude;
 
-    print('Sun azimuth: ' + sunHor.azimuth.toFixed(3));
-    print('Sun altitude: ' + sunHor.altitude.toFixed(3));
-  }
-
-  onAwake() {
-    this.repeatUpdateUserLocation = this.createEvent('DelayedCallbackEvent');
-    this.repeatUpdateUserLocation.bind(() => {
-      if (!this.locationService) {
-        print('Location service not initialized.');
-        return;
-      }
-
-      this.locationService.getCurrentPosition(
-        (geoPosition) => {
-          print('Location callback received');
-          print('lat: ' + geoPosition.latitude);
-          print('long: ' + geoPosition.longitude);
-          print('alt: ' + geoPosition.altitude);
-
-          const newTimestamp = new Date(geoPosition.timestamp);
-
-          if (
-            this.timestamp === undefined ||
-            this.timestamp.getTime() !== newTimestamp.getTime()
-          ) {
-            this.latitude = geoPosition.latitude;
-            this.longitude = geoPosition.longitude;
-            this.altitude = geoPosition.altitude;
-            this.horizontalAccuracy = geoPosition.horizontalAccuracy;
-            this.verticalAccuracy = geoPosition.verticalAccuracy;
-            this.timestamp = newTimestamp;
-
-            this.logSunHorizontalPosition();
-          }
-        },
-        (error) => {
-          print('Location error: ' + error);
-        }
-      );
-
-      this.repeatUpdateUserLocation.reset(1.0);
-    });
-
-    this.createEvent('OnStartEvent').bind(() => {
-      this.createAndLogLocationAndHeading();
-    });
-  }
-
-  createAndLogLocationAndHeading() {
-    this.locationService = GeoLocation.createLocationService();
-    this.locationService.accuracy = GeoLocationAccuracy.Navigation;
-
-    const onOrientationUpdate = (northAlignedOrientation) => {
-      const heading =
-        GeoLocation.getNorthAlignedHeading(northAlignedOrientation);
-      print('Heading orientation: ' + heading.toFixed(3));
-    };
-
-    this.locationService.onNorthAlignedOrientationUpdate.add(
-      onOrientationUpdate
-    );
-
-    this.repeatUpdateUserLocation.reset(0.0);
+    print('Sun azimuth: ' + this.sunAzimuth.toFixed(3));
+    print('Sun altitude: ' + this.sunAltitude.toFixed(3));
   }
 }
