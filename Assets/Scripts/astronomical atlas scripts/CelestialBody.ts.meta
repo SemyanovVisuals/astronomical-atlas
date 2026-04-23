@@ -1,20 +1,20 @@
-- !<AssetImportMetadata/ed633363-dee1-4b0a-a9cb-39af915f71f1>
+- !<AssetImportMetadata/3d516f17-aa00-457d-96b3-a2ec5a2acec2>
   ImportedAssetIds:
-    TypeScriptAsset: !<reference> e0aa08fc-67a6-49d2-b1c1-8f9c075949b3
+    TypeScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   ImporterName: TypeScriptAssetImporter
-  PrimaryAsset: !<reference> e0aa08fc-67a6-49d2-b1c1-8f9c075949b3
+  PrimaryAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   PackageType: NotAPackage
   LegacyPackagePolicy: ~
   ExtraData:
     {}
   AssetDataMap:
-    TypeScriptAsset: !<own> 06ec8010-d1ad-45f4-bd5b-466e93e58ca4
+    TypeScriptAsset: !<own> e3ae50b3-4cfb-4210-b762-6f46cd449ce4
   DependentFiles:
     []
   ImporterSettings: !<AssetImporterSettings>
     {}
   CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
-- !<TypeScriptAssetData/06ec8010-d1ad-45f4-bd5b-466e93e58ca4>
+- !<TypeScriptAssetData/e3ae50b3-4cfb-4210-b762-6f46cd449ce4>
   SvgIcon: ""
   SetupScript:
     code: ""
@@ -22,11 +22,11 @@
   VersionMajor: 0
   VersionMinor: 0
   VersionPatch: 0
-  ComponentUid: 63e8fb12-e925-4a3a-a6cc-dbf14fd9bfe6
+  ComponentUid: c88cbf2b-3a56-4b36-b037-b31568cc7cd4
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
-    {}
+    camera: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -36,10 +36,9 @@
   Attachments:
     []
   DefaultScriptInputs:
-    -
-      {}
+    - camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
   InputLines:
-    []
+    - // @input SceneObject camera

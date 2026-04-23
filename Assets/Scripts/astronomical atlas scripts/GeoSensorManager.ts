@@ -5,9 +5,14 @@ import {
   Equator,
   Horizon,
 } from './astronomy';
+import {CelestialBody} from './CelestialBody'
 
 @component
 export class GeoSensorManager extends BaseScriptComponent {
+
+  @input
+  celestialBodies: CelestialBody[];
+
   private latitude: number | undefined;
   private longitude: number | undefined;
   private altitude: number | undefined;
@@ -50,6 +55,7 @@ export class GeoSensorManager extends BaseScriptComponent {
       (northAlignedOrientation) => {
         this.headingDegrees =
           GeoLocation.getNorthAlignedHeading(northAlignedOrientation);
+        // print(this.headingDegrees);
       }
     );
 
@@ -108,6 +114,7 @@ export class GeoSensorManager extends BaseScriptComponent {
       return;
     }
 
+    // TODO: Observer, Equator, Horizon -- manage how often to create new
     const observer = new Observer(
       this.latitude,
       this.longitude,
@@ -124,5 +131,9 @@ export class GeoSensorManager extends BaseScriptComponent {
 
     print('Sun azimuth: ' + this.sunAzimuth.toFixed(3));
     print('Sun altitude: ' + this.sunAltitude.toFixed(3));
+
+    for (var obj of this.celestialBodies) {
+      obj.updatePosition(this.sunAzimuth, this.sunAltitude, this.headingDegrees);
+    }
   }
 }

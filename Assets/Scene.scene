@@ -11,6 +11,16 @@
     - !<own> 34b9f9ba-895e-44b7-aee1-0f70f0fd9d33
     - !<own> ad579928-79ab-4b79-9595-8fc2c2ae4091
     - !<own> 116f68c7-a20e-4349-a6d2-def6d51015b8
+    - !<own> d382ff3f-88bc-4a34-a78f-64e443214c3d
+    - !<own> aa8ac2ca-9806-4d5d-a055-2468c046cdb6
+    - !<own> f8e6fb44-f375-429d-abb0-f3197567b719
+    - !<own> f30c6a2a-6bba-4c51-8302-2fd49c21c897
+    - !<own> 4e88480d-0b3e-44fe-a262-430830d55890
+    - !<own> 20875512-18d5-424e-bec3-423e2ff95dd8
+    - !<own> b0d59ab9-245b-466a-aee8-3cbabcaafeac
+    - !<own> c6f876be-8f2a-4533-8779-8108107e0eef
+    - !<own> e9db98b5-4436-4a1c-9ed2-7966238e7831
+    - !<own> 3e3e5b37-ddb2-445c-9801-4e5676b5b003
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - |
@@ -753,6 +763,45 @@
     []
   Components:
     - !<own> da3649d5-15e2-4d94-b14c-00a5aead89d4
+- !<RenderMeshVisual/19ef5639-a7cc-48dd-ad6b-c746a2852a69>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 05745615-c3ad-4cd9-a7fe-0084a67f293b
+  Mesh: !<reference> be4fd9e3-52a1-48c3-a8ce-84716a44790b
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/1a28e99f-6a2e-4db1-8439-d5336b452ce6>
   PrefabRemaps:
     - 02cc5b62-85f2-4f0b-bfaf-6fd4df012045: c0f333c0-0388-4921-490c-baf0dc44617b
@@ -1082,6 +1131,21 @@
     - !<own> 374581a3-1532-477d-b217-9d4e8a7bf51d
   Components:
     - !<own> a8070dda-bb7d-43ae-b386-9993085a41ba
+- !<SceneObject/20875512-18d5-424e-bec3-423e2ff95dd8>
+  PrefabRemaps:
+    []
+  Name: Jupiter
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -15.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: -89.965736, z: 0.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 67e121c7-ab72-4919-962c-3d212154721b
 - !<SceneObject/20b99c5b-ea65-41d4-b7d1-936c14f1bcff>
   PrefabRemaps:
     []
@@ -1237,6 +1301,21 @@
     - !<own> ea011fea-e23e-487e-bdf2-1243ac4b9e95
   Components:
     []
+- !<SceneObject/27141652-be62-4eac-aae0-351bb7d1702d>
+  PrefabRemaps:
+    []
+  Name: Uranus Ring
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 5.000000, y: -0.000000, z: 0.000000}
+    Scale: {x: 0.400000, y: 0.400000, z: 0.400000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c6e1d856-6e5c-4152-9be7-09dd04a39158
 - !<SceneObject/27e5cc3d-729f-492c-8210-a88f63bdc5a2>
   PrefabRemaps:
     []
@@ -1552,6 +1631,22 @@
     - !<own> f56a3dde-e9d1-4a6a-b369-b3e524cb1ee2
   Components:
     []
+- !<ScriptComponent/329babcc-842d-4707-bce7-f47cff6c02b6>
+  PrefabRemaps:
+    []
+  Name: CelestialBody
+  Enabled: true
+  ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/349d7aa8-26ef-4c4a-b224-d591e1a5bf3d>
   PrefabRemaps:
     - 349d7aa8-26ef-4c4a-b224-d591e1a5bf3d: 7d03dc6a-faf1-4069-5719-74e065409253
@@ -2218,6 +2313,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/3e3e5b37-ddb2-445c-9801-4e5676b5b003>
+  PrefabRemaps:
+    []
+  Name: Moon
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 22.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 180.000000, y: 50.000011, z: 180.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> de5a2cf9-51df-4876-bd9b-93bcf665f567
 - !<Text/3e47924a-02e9-40ed-b59c-2fff9349f96f>
   PrefabRemaps:
     []
@@ -2816,6 +2926,21 @@
     []
   Components:
     - !<own> 02cc5b62-85f2-4f0b-bfaf-6fd4df012045
+- !<SceneObject/4e88480d-0b3e-44fe-a262-430830d55890>
+  PrefabRemaps:
+    []
+  Name: Mars
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 10.500000, y: -10.500000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 7f775597-8912-41c6-a6de-468093ceac24
 - !<SceneObject/4edd6485-e765-4dd7-aa15-a79023f85987>
   PrefabRemaps:
     []
@@ -3161,7 +3286,8 @@
     {}
   ScriptInputs:
     "":
-      {}
+      celestialBodies: !<MappingBased.AssignableType[]>
+        - !<reference> 329babcc-842d-4707-bce7-f47cff6c02b6
   ScriptTypes:
     "":
       {}
@@ -3736,6 +3862,45 @@
     - !<own> 0b4b0762-0f2b-4eab-b24f-af1632c8e3a2
   Components:
     []
+- !<RenderMeshVisual/626f9dc0-c068-42cc-871e-fb5033054b57>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 440d519e-cbef-4c8f-8e05-72a24a261faa
+  Mesh: !<reference> d6701b9d-df3e-4309-b23e-e0237c592366
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/62974c29-69fc-481b-a346-f27add173ea4>
   PrefabRemaps:
     []
@@ -3957,6 +4122,45 @@
     - !<own> 4aadde35-073d-4982-bc50-fabc92857270
   Components:
     []
+- !<RenderMeshVisual/67e121c7-ab72-4919-962c-3d212154721b>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 8658e3f0-7a8d-45ba-a53d-0f915bef4986
+  Mesh: !<reference> 088a9879-6965-432b-8494-4f5596b73e28
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/6812f9ce-cbcc-4380-b9a1-41acf01a4d9a>
   PrefabRemaps:
     []
@@ -4141,6 +4345,21 @@
     - !<own> 45b62742-9081-48d3-88fb-60901013604e
   Components:
     []
+- !<SceneObject/7252ea41-4a3a-41af-8fcf-dec77ef135bb>
+  PrefabRemaps:
+    []
+  Name: Saturn
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -1.050000, y: -1.050000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.300000, y: 0.300000, z: 0.300000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> ee91eba2-8225-42db-8355-57ff73629361
+  Components:
+    - !<own> 9baa939a-1a82-4912-b5eb-b81e7a42109c
 - !<SceneObject/745c7eb1-bd48-4183-9f5f-764ee2ff8f18>
   PrefabRemaps:
     []
@@ -4325,6 +4544,45 @@
     []
   Components:
     []
+- !<RenderMeshVisual/7f775597-8912-41c6-a6de-468093ceac24>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> f46a41e3-e5b4-426b-b622-7d1b5ac51380
+  Mesh: !<reference> e54ca8f7-73d5-44d9-97d0-3a5e52f52748
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<Text/808de6b4-2e94-4d2e-9abe-72d4e7be4ef3>
   PrefabRemaps:
     []
@@ -4635,6 +4893,45 @@
     - !<own> 7df891c9-96a6-402a-9e68-93ecf3df2aa0
   Components:
     []
+- !<RenderMeshVisual/8d7c70dc-d219-4ae6-b85f-0631352cbc2e>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 24d5a6ba-5ad9-415b-95ab-5ef2571e9816
+  Mesh: !<reference> eae29791-bbb3-4dd2-8cc4-4729287a19ee
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/8d8d8b25-498e-44a1-8967-3ba74126c738>
   PrefabRemaps:
     []
@@ -4784,6 +5081,45 @@
     - !<own> 1b072f3b-00bc-459a-a2aa-6544efb12fc1
   Components:
     - !<own> e1afef1d-2541-4b3a-ac34-0ce7be1b1b87
+- !<RenderMeshVisual/900e27d9-de0e-4f8d-aed7-3c675daafe7a>
+  PrefabRemaps:
+    []
+  Name: Sphere.005
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 69ca319b-0b7d-496b-9b98-8b23ddbee1ab
+  Mesh: !<reference> 2824864c-9cda-4cd8-855a-61903303808c
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/90c6afc5-39d0-442d-9a52-6ba1048d7b66>
   PrefabRemaps:
     []
@@ -4815,6 +5151,45 @@
     - !<own> 8fe15004-f3ab-467f-aa76-388804885c0d
   Components:
     []
+- !<RenderMeshVisual/9251b007-6b20-412e-a775-1c9008e915a9>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> a9f9513a-795e-4d8c-84e4-6d5e0980d63d
+  Mesh: !<reference> 770995df-5d88-4913-a399-fd715beeab00
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/92c5a7f2-d275-4956-9d35-cc85ab97847a>
   PrefabRemaps:
     []
@@ -5095,6 +5470,45 @@
   Components:
     - !<own> d9a22ebf-8f42-4877-ad39-bba51fed6057
     - !<own> 3bd31f6d-0590-45af-9687-fbd6a37cdcca
+- !<RenderMeshVisual/9baa939a-1a82-4912-b5eb-b81e7a42109c>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6febe9ef-f161-4e52-83bd-a9ff2faeec62
+  Mesh: !<reference> 4a440926-5628-4a06-a271-63dfdf429d3f
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/9c79aa22-db99-4714-bf46-b9ba95fc19a7>
   PrefabRemaps:
     []
@@ -5596,6 +6010,21 @@
     []
   Components:
     - !<own> 509a2738-4d8b-4b24-b372-b12551007669
+- !<SceneObject/aa8ac2ca-9806-4d5d-a055-2468c046cdb6>
+  PrefabRemaps:
+    []
+  Name: Mercury
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 15.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 626f9dc0-c068-42cc-871e-fb5033054b57
 - !<RenderMeshVisual/ab853840-cbad-4d32-943b-1f07c35b5cab>
   PrefabRemaps:
     []
@@ -5616,6 +6045,45 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<RenderMeshVisual/aba83e37-3612-4b2a-abc5-1d9a40bafe72>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5c526bac-f476-4adb-aeea-34f797f270d3
+  Mesh: !<reference> 53a7c214-e524-4aa1-9aac-7d7d4bc85657
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/ac4b164d-c823-4f45-85d0-e5f13b80d857>
   PrefabRemaps:
     []
@@ -5810,6 +6278,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/b0d59ab9-245b-466a-aee8-3cbabcaafeac>
+  PrefabRemaps:
+    []
+  Name: Saturn
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 10.000000, y: 10.000000, z: 10.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 7252ea41-4a3a-41af-8fcf-dec77ef135bb
+  Components:
+    []
 - !<SceneObject/b0e095fd-7cba-4218-b80f-88519e67dcf7>
   PrefabRemaps:
     []
@@ -6252,6 +6735,45 @@
     - !<own> 6b7d1b68-b219-4378-a0ee-db7d614784f5
   Components:
     []
+- !<RenderMeshVisual/c64c4bd1-2296-4e66-9394-95edc1cc6d08>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 32803609-217b-4bdc-8cac-b554d5efdf31
+  Mesh: !<reference> a9b22587-a5b5-4626-ab5c-d025c8b8ef3f
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/c6cb16ad-b0fd-48ee-a4fe-258c8bd4a001>
   PrefabRemaps:
     []
@@ -6271,6 +6793,60 @@
   Components:
     - !<own> ad60f2dc-8887-47bd-b80d-0e6fa951c61f
     - !<own> 3da53734-e3f7-4ad1-8abc-143229e62cb9
+- !<RenderMeshVisual/c6e1d856-6e5c-4152-9be7-09dd04a39158>
+  PrefabRemaps:
+    []
+  Name: Sphere.006
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 1f1ba2d0-6b9e-4ac5-a132-3aad6a6121f4
+  Mesh: !<reference> 6d3139f3-e6ba-4bff-ad47-8c33018c8001
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
+- !<SceneObject/c6f876be-8f2a-4533-8779-8108107e0eef>
+  PrefabRemaps:
+    []
+  Name: Uranus
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 10.000000, y: 10.000000, z: 10.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> ee1c99b5-0630-4472-81fb-a80c6969d5a6
+  Components:
+    []
 - !<SceneObject/c716dc73-03b9-4d2c-b3ef-48ddcceb2b8d>
   PrefabRemaps:
     []
@@ -6584,6 +7160,22 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<SceneObject/d382ff3f-88bc-4a34-a78f-64e443214c3d>
+  PrefabRemaps:
+    []
+  Name: Sun
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 9251b007-6b20-412e-a775-1c9008e915a9
+    - !<own> 329babcc-842d-4707-bce7-f47cff6c02b6
 - !<ScriptComponent/d3bba823-078c-40ec-8c06-41bff8c8873c>
   PrefabRemaps:
     []
@@ -6827,7 +7419,7 @@
   PrefabRemaps:
     []
   Name: GestureManager
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -6869,6 +7461,45 @@
     - !<own> 5b3597d2-6143-4bd2-80d2-b013d8a738b7
   Components:
     []
+- !<RenderMeshVisual/de5a2cf9-51df-4876-bd9b-93bcf665f567>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 8954fb7f-55f9-4253-9c17-d692143e875b
+  Mesh: !<reference> 143af8f8-3761-478c-9aa1-33f9657939f0
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/dec834df-d6a4-4b7e-b532-7457d5800471>
   PrefabRemaps:
     []
@@ -7190,6 +7821,21 @@
     - !<own> 3a1cbc88-e11c-4290-90ff-3680daf3c59b
   Components:
     []
+- !<SceneObject/e9db98b5-4436-4a1c-9ed2-7966238e7831>
+  PrefabRemaps:
+    []
+  Name: Neptune
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -10.500000, y: 10.500000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> aba83e37-3612-4b2a-abc5-1d9a40bafe72
 - !<SceneObject/ea011fea-e23e-487e-bdf2-1243ac4b9e95>
   PrefabRemaps:
     []
@@ -7260,6 +7906,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/ee1c99b5-0630-4472-81fb-a80c6969d5a6>
+  PrefabRemaps:
+    []
+  Name: Uranus
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -1.500000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.300000, y: 0.300000, z: 0.300000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 27141652-be62-4eac-aae0-351bb7d1702d
+  Components:
+    - !<own> 19ef5639-a7cc-48dd-ad6b-c746a2852a69
 - !<SceneObject/ee652895-46ec-4591-a755-799004d6e295>
   PrefabRemaps:
     []
@@ -7275,6 +7936,21 @@
     []
   Components:
     []
+- !<SceneObject/ee91eba2-8225-42db-8355-57ff73629361>
+  PrefabRemaps:
+    []
+  Name: Saturn Ring
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 5.000000, y: -0.000000, z: 0.000000}
+    Scale: {x: 0.166667, y: 0.166667, z: 0.166667}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 900e27d9-de0e-4f8d-aed7-3c675daafe7a
 - !<SceneObject/ee962db3-3369-4bb7-8a2b-0d9ea85a2e17>
   PrefabRemaps:
     []
@@ -7366,6 +8042,21 @@
     - !<own> 11644010-a4cf-448f-9e06-e0f83cb1dfb3
   Components:
     []
+- !<SceneObject/f30c6a2a-6bba-4c51-8302-2fd49c21c897>
+  PrefabRemaps:
+    []
+  Name: Earth
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 15.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 180.000000, y: 50.000011, z: 180.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8d7c70dc-d219-4ae6-b85f-0631352cbc2e
 - !<SceneObject/f326ba51-3ea4-4061-8dbc-989e4a0ff2d3>
   PrefabRemaps:
     []
@@ -7479,6 +8170,21 @@
   DecayType: None
   DecayLimit: false
   DecayRange: 40.000000
+- !<SceneObject/f8e6fb44-f375-429d-abb0-f3197567b719>
+  PrefabRemaps:
+    []
+  Name: Venus
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 10.500000, y: 10.500000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c64c4bd1-2296-4e66-9394-95edc1cc6d08
 - !<SceneObject/f908bf9a-606f-451d-a277-1be2854ba414>
   PrefabRemaps:
     []

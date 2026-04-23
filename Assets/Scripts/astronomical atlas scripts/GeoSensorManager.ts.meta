@@ -1,0 +1,45 @@
+- !<AssetImportMetadata/ed633363-dee1-4b0a-a9cb-39af915f71f1>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e0aa08fc-67a6-49d2-b1c1-8f9c075949b3
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e0aa08fc-67a6-49d2-b1c1-8f9c075949b3
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 06ec8010-d1ad-45f4-bd5b-466e93e58ca4
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/06ec8010-d1ad-45f4-bd5b-466e93e58ca4>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 63e8fb12-e925-4a3a-a6cc-dbf14fd9bfe6
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    celestialBodies: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - celestialBodies: !<MappingBased.AssignableType[]>
+        []
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input AssignableType[] celestialBodies"
