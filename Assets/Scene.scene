@@ -10,7 +10,6 @@
     - !<own> 57532e36-490f-4cea-9fd4-37f43e89959c
     - !<own> 34b9f9ba-895e-44b7-aee1-0f70f0fd9d33
     - !<own> ad579928-79ab-4b79-9595-8fc2c2ae4091
-    - !<own> 116f68c7-a20e-4349-a6d2-def6d51015b8
     - !<own> d382ff3f-88bc-4a34-a78f-64e443214c3d
     - !<own> aa8ac2ca-9806-4d5d-a055-2468c046cdb6
     - !<own> f8e6fb44-f375-429d-abb0-f3197567b719
@@ -21,6 +20,8 @@
     - !<own> c6f876be-8f2a-4533-8779-8108107e0eef
     - !<own> e9db98b5-4436-4a1c-9ed2-7966238e7831
     - !<own> 3e3e5b37-ddb2-445c-9801-4e5676b5b003
+    - !<own> e33d92c5-9495-484e-aef6-8fa30a1e6fd9
+    - !<own> 824f8dac-1ace-4d5d-b27b-342235b4393e
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - |
@@ -60,7 +61,7 @@
   RenderOrder: 0
   Size: 20.000000
   Near: 1.000000
-  Far: 10000.000000
+  Far: 50000.000000
   Fov: 63.541019
   ClearColor: !<CameraClearColor>
     Mode: None
@@ -160,6 +161,26 @@
     - !<own> 3d256658-f8db-4ecb-87b2-3927584c8a1c
   Components:
     []
+- !<RenderMeshVisual/01074063-8f52-4760-a54a-5546cd8bb842>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6cd743e6-aa6d-4bf3-aacb-0238aea10dd4
+  Mesh: !<reference> 0a4c0993-1124-4a73-9919-6df550ff6afd
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/011a2209-3145-444f-8c08-027a3bb1ec75>
   PrefabRemaps:
     []
@@ -212,6 +233,22 @@
   BlendNormals: false
   BlendShapes:
     RightHandScaleShape: 0.000000
+- !<ScriptComponent/03650ff3-9373-4be9-a36f-dc1370ee6646>
+  PrefabRemaps:
+    []
+  Name: Compass
+  Enabled: true
+  ScriptAsset: !<reference> bdcaea2a-c463-4d8e-ba3f-372a0d9cd016
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/04dd91b6-2460-4988-b21e-d26194603fcf>
   PrefabRemaps:
     []
@@ -466,7 +503,7 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Materials:
-    - !<reference> 1016d454-ed83-47f2-9647-21dc5b5edc3c
+    - !<reference> 6cd743e6-aa6d-4bf3-aacb-0238aea10dd4
   Mesh: !<reference> c73a3402-321c-404e-8709-e44a98035393
   Skin: !<reference> 00000000-0000-0000-0000-000000000000
   BlendShapesEnabled: true
@@ -503,6 +540,21 @@
     []
   Components:
     []
+- !<SceneObject/0aff3ace-79bf-494d-90c6-47ea7a39b192>
+  PrefabRemaps:
+    []
+  Name: Cone
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -0.500000}
+    Rotation: {x: -90.000267, y: 0.000000, z: 0.000000}
+    Scale: {x: 5.000000, y: 0.125000, z: 5.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 01074063-8f52-4760-a54a-5546cd8bb842
 - !<SceneObject/0b4b0762-0f2b-4eab-b24f-af1632c8e3a2>
   PrefabRemaps:
     []
@@ -596,16 +648,16 @@
 - !<SceneObject/116f68c7-a20e-4349-a6d2-def6d51015b8>
   PrefabRemaps:
     []
-  Name: NorthLine
+  Name: Compass
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: -50.000000}
+    Position: {x: 0.000000, y: 0.000000, z: -20.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 100.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 40.000000}
     HasSegmentScaleCompensation: false
   Children:
-    []
+    - !<own> 0aff3ace-79bf-494d-90c6-47ea7a39b192
   Components:
     - !<own> 096713ab-c7aa-47fe-9636-82ca25d63e73
 - !<SceneObject/12eeb8c4-2481-4a15-9d8a-6c47845089ff>
@@ -2896,6 +2948,26 @@
   ScriptTypes:
     "":
       {}
+- !<RenderMeshVisual/4d0f8524-d4e9-476c-a3c8-af9c14bbe551>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 1256c758-845c-4a44-9408-fffb427c84dc
+  Mesh: !<reference> df2e3c19-b55b-4eb1-9629-88dc02096d68
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/4dc9ba12-def4-4787-be0d-7682314d4f45>
   PrefabRemaps:
     []
@@ -3288,6 +3360,9 @@
     "":
       celestialBodies: !<MappingBased.AssignableType[]>
         - !<reference> 329babcc-842d-4707-bce7-f47cff6c02b6
+      compass: !<MappingBased.AssignableType_1> 03650ff3-9373-4be9-a36f-dc1370ee6646
+      headObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      testPlanet: !<reference.SceneObject> 824f8dac-1ace-4d5d-b27b-342235b4393e
   ScriptTypes:
     "":
       {}
@@ -4679,6 +4754,21 @@
     - !<own> 3b9e3a9d-ac8f-433c-8088-7550c8a09223
   Components:
     []
+- !<SceneObject/824f8dac-1ace-4d5d-b27b-342235b4393e>
+  PrefabRemaps:
+    []
+  Name: TestPlanet
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -50000.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1000.000000, y: 1000.000122, z: 1000.000122}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4d0f8524-d4e9-476c-a3c8-af9c14bbe551
 - !<SceneObject/83a73800-02dc-4354-b9db-a34ec65acec0>
   PrefabRemaps:
     []
@@ -7690,6 +7780,26 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/e33d92c5-9495-484e-aef6-8fa30a1e6fd9>
+  PrefabRemaps:
+    - 01074063-8f52-4760-a54a-5546cd8bb842: fb9c0e76-2c67-472c-44b2-d49e0925a905
+    - 096713ab-c7aa-47fe-9636-82ca25d63e73: 2c6223f3-842d-4a14-6e99-93ef06d50bde
+    - 0aff3ace-79bf-494d-90c6-47ea7a39b192: 13b235a9-71ac-4119-5652-6ad5b2b108e1
+    - 116f68c7-a20e-4349-a6d2-def6d51015b8: 56a0d6f2-5eb9-47f4-4ee2-066bb3ae2255
+    - 93307d9f-cfcf-4f33-b35c-383711ab006e: d2b734e8-e661-4025-78f3-0470a56067f0
+    - e33d92c5-9495-484e-aef6-8fa30a1e6fd9: fba6b52f-1b1f-4872-564b-d1a1a56f15f8
+  Name: CompassRoot
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 116f68c7-a20e-4349-a6d2-def6d51015b8
+  Components:
+    - !<own> 03650ff3-9373-4be9-a36f-dc1370ee6646
 - !<SceneObject/e384b7ce-9650-46a7-881d-6a3f60924671>
   PrefabRemaps:
     []

@@ -1,0 +1,123 @@
+- !<AssetImportMetadata/85b6464a-8487-45a7-8af3-ab0ea83ef31d>
+  ImportedAssetIds:
+    ObjectPrefab: !<reference> fe26ead6-1753-4060-afc8-35c0d3828fe1
+  ImporterName: ObjectPrefabImporter
+  PrimaryAsset: !<reference> fe26ead6-1753-4060-afc8-35c0d3828fe1
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    ObjectPrefab: !<own> da1a621f-84f3-48f2-bfa0-cd7fd39f65c1
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<SceneObject/13b235a9-71ac-4119-5652-6ad5b2b108e1>
+  PrefabRemaps:
+    []
+  Name: Cone
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -0.500000}
+    Rotation: {x: -90.000267, y: 0.000000, z: 0.000000}
+    Scale: {x: 5.000000, y: 0.125000, z: 5.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> fb9c0e76-2c67-472c-44b2-d49e0925a905
+- !<RenderMeshVisual/2c6223f3-842d-4a14-6e99-93ef06d50bde>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6cd743e6-aa6d-4bf3-aacb-0238aea10dd4
+  Mesh: !<reference> c73a3402-321c-404e-8709-e44a98035393
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/56a0d6f2-5eb9-47f4-4ee2-066bb3ae2255>
+  PrefabRemaps:
+    []
+  Name: Compass
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -20.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 40.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 13b235a9-71ac-4119-5652-6ad5b2b108e1
+  Components:
+    - !<own> 2c6223f3-842d-4a14-6e99-93ef06d50bde
+    - !<own> d2b734e8-e661-4025-78f3-0470a56067f0
+- !<ScriptComponent/d2b734e8-e661-4025-78f3-0470a56067f0>
+  PrefabRemaps:
+    []
+  Name: Compass
+  Enabled: true
+  ScriptAsset: !<reference> bdcaea2a-c463-4d8e-ba3f-372a0d9cd016
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<ObjectPrefabAssetData/da1a621f-84f3-48f2-bfa0-cd7fd39f65c1>
+  Prototype: !<ObjectOwner/40dcbda8-b037-4449-80be-ed62e2394075>
+    PackagePath: ""
+    objects:
+      - !<own> fba6b52f-1b1f-4872-564b-d1a1a56f15f8
+- !<RenderMeshVisual/fb9c0e76-2c67-472c-44b2-d49e0925a905>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6cd743e6-aa6d-4bf3-aacb-0238aea10dd4
+  Mesh: !<reference> 0a4c0993-1124-4a73-9919-6df550ff6afd
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/fba6b52f-1b1f-4872-564b-d1a1a56f15f8>
+  PrefabRemaps:
+    []
+  Name: CompassRoot
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 56a0d6f2-5eb9-47f4-4ee2-066bb3ae2255
+  Components:
+    []

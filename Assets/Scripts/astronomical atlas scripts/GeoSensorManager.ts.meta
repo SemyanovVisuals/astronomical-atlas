@@ -27,6 +27,9 @@
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
     celestialBodies: false
+    compass: false
+    headObject: false
+    testPlanet: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -38,8 +41,14 @@
   DefaultScriptInputs:
     - celestialBodies: !<MappingBased.AssignableType[]>
         []
+      compass: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      headObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      testPlanet: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
   InputLines:
     - "// @input AssignableType[] celestialBodies"
+    - // @input AssignableType_1 compass
+    - // @input SceneObject headObject
+    - // @input SceneObject testPlanet

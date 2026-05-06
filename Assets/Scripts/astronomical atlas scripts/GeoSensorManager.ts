@@ -6,12 +6,20 @@ import {
   Horizon,
 } from './astronomy';
 import {CelestialBody} from './CelestialBody'
+import {Compass} from './Compass'
+import {MathUtils} from './MathUtils'
 
 @component
 export class GeoSensorManager extends BaseScriptComponent {
 
   @input
   celestialBodies: CelestialBody[];
+  @input
+  compass: Compass;
+  @input
+  headObject: SceneObject;
+  @input
+  testPlanet: SceneObject;
 
   private latitude: number | undefined;
   private longitude: number | undefined;
@@ -19,19 +27,24 @@ export class GeoSensorManager extends BaseScriptComponent {
   private horizontalAccuracy: number | undefined;
   private verticalAccuracy: number | undefined;
   private timestamp: Date | undefined;
+  private targetPosition: vec3;
 
-  private headingDegrees: number | undefined;
+  private headingDeg: number | undefined;
   private sunAzimuth: number | undefined;
   private sunAltitude: number | undefined;
 
   private repeatUpdateUserLocation: DelayedCallbackEvent;
   private repeatUpdateSky: DelayedCallbackEvent;
+  private repeatUpdateTestPlanet: DelayedCallbackEvent;
   private locationService: LocationService;
   private isLocationRequestInFlight: boolean = false;
+
+  private SKY_RADIUS = 50000; // about 500 m
 
   onAwake() {
     this.repeatUpdateUserLocation = this.createEvent('DelayedCallbackEvent');
     this.repeatUpdateSky = this.createEvent('DelayedCallbackEvent');
+    this.repeatUpdateTestPlanet = this.createEvent('DelayedCallbackEvent');
 
     this.repeatUpdateUserLocation.bind(() => {
       this.requestLocation();
@@ -45,22 +58,66 @@ export class GeoSensorManager extends BaseScriptComponent {
     this.createEvent('OnStartEvent').bind(() => {
       this.initializeLocationAndHeading();
     });
+
+    this.repeatUpdateTestPlanet.bind(() => {
+      this.updateTestPlanetNorthPosition();
+      this.repeatUpdateTestPlanet.reset(2.0); // every 2 seconds
+    });
   }
 
+  // headingDeg updates whenever orientation sensor updates
   private initializeLocationAndHeading() {
     this.locationService = GeoLocation.createLocationService();
     this.locationService.accuracy = GeoLocationAccuracy.Navigation;
 
     this.locationService.onNorthAlignedOrientationUpdate.add(
       (northAlignedOrientation) => {
-        this.headingDegrees =
+        this.headingDeg =
           GeoLocation.getNorthAlignedHeading(northAlignedOrientation);
-        // print(this.headingDegrees);
-      }
-    );
+        // this.trueNorthVec = MathUtils.computeTrueNorthVec(this.headingDeg);
+        // this.compass.updateTransform(this.headingDeg, this.headObject.getTransform);
+        // this.headObject.getTransform().back
+        // print(this.headingDeg);
+
+        const back = this.headObject.getTransform().back;
+
+        // Project onto global XZ plane
+        const v = new vec3(back.x, 0, back.z);
+
+        const angleRad = this.headingDeg * Math.PI / 180.0;
+
+        const c = Math.cos(angleRad);
+        const s = Math.sin(angleRad);
+
+        // Counterclockwise rotation on XZ plane, viewed from above +Y
+        const northVec = new vec3(
+          v.x * c - v.z * s,
+          0,
+          v.x * s + v.z * c
+        );
+
+        // if (rotated.length < 0.0001) {
+        //   return vec3.zero();
+        // }
+
+        // Normalize safely
+        if (northVec.length > 0.0001) {
+          northVec.normalize();
+        } // TODO: consdider mini-vector, when user looks up
+
+        // const targetPosition = northVec.uniformScale(this.SKY_RADIUS);
+
+        this.targetPosition = this.headObject.getTransform().getWorldPosition().add(
+          northVec.uniformScale(this.SKY_RADIUS)
+        );
+
+        // this.testPlanet.getTransform().setWorldPosition(targetPosition);
+        }
+      );
 
     this.repeatUpdateUserLocation.reset(0.0);
     this.repeatUpdateSky.reset(0.0);
+    this.repeatUpdateTestPlanet.reset(0.0);
   }
 
   private requestLocation() {
@@ -133,7 +190,15 @@ export class GeoSensorManager extends BaseScriptComponent {
     print('Sun altitude: ' + this.sunAltitude.toFixed(3));
 
     for (var obj of this.celestialBodies) {
-      obj.updatePosition(this.sunAzimuth, this.sunAltitude, this.headingDegrees);
+      obj.updatePosition(this.sunAzimuth, this.sunAltitude, this.headingDeg);
     }
+  }
+
+  private updateTestPlanetNorthPosition() {
+    if (this.targetPosition) {
+        this.testPlanet.getTransform().setWorldPosition(this.targetPosition);
+    }
+
+
   }
 }
