@@ -22,6 +22,7 @@
     - !<own> 3e3e5b37-ddb2-445c-9801-4e5676b5b003
     - !<own> e33d92c5-9495-484e-aef6-8fa30a1e6fd9
     - !<own> 824f8dac-1ace-4d5d-b27b-342235b4393e
+    - !<own> 57678fcd-1c3c-48b5-978e-912f89873281
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - |
@@ -1187,17 +1188,18 @@
   PrefabRemaps:
     []
   Name: Jupiter
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: -15.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: -89.965736, z: 0.000000}
-    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
     - !<own> 67e121c7-ab72-4919-962c-3d212154721b
+    - !<own> 634cae89-8c53-4526-a011-3d17cba837dd
 - !<SceneObject/20b99c5b-ea65-41d4-b7d1-936c14f1bcff>
   PrefabRemaps:
     []
@@ -1323,6 +1325,22 @@
     - !<own> 2256e00d-cad1-425e-a993-2de1e8f26118
   Components:
     []
+- !<ScriptComponent/2526404c-1453-4ac2-9072-fa3ff5572545>
+  PrefabRemaps:
+    []
+  Name: CelestialBody
+  Enabled: true
+  ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/26f2ec82-235c-4da5-97b4-4cc739ba9623>
   PrefabRemaps:
     []
@@ -2365,6 +2383,22 @@
   ScriptTypes:
     "":
       {}
+- !<ScriptComponent/3e1f2257-b153-44b5-b4e5-9cbe88392090>
+  PrefabRemaps:
+    []
+  Name: CelestialBody
+  Enabled: true
+  ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/3e3e5b37-ddb2-445c-9801-4e5676b5b003>
   PrefabRemaps:
     []
@@ -3002,17 +3036,18 @@
   PrefabRemaps:
     []
   Name: Mars
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 10.500000, y: -10.500000, z: 0.000000}
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
     - !<own> 7f775597-8912-41c6-a6de-468093ceac24
+    - !<own> 99aff0bc-3b8d-4414-a521-407417e8ec4e
 - !<SceneObject/4edd6485-e765-4dd7-aa15-a79023f85987>
   PrefabRemaps:
     []
@@ -3287,6 +3322,21 @@
     []
   Components:
     - !<own> 44e57e1a-85e6-4be8-918a-1a084cfaac85
+- !<SceneObject/57678fcd-1c3c-48b5-978e-912f89873281>
+  PrefabRemaps:
+    []
+  Name: TestSun
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -50000.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d54b85fe-ee89-419f-8bda-c80a9900849c
 - !<ScriptComponent/576f899e-c274-4f81-8cee-e72bfda89cd1>
   PrefabRemaps:
     []
@@ -3360,6 +3410,13 @@
     "":
       celestialBodies: !<MappingBased.AssignableType[]>
         - !<reference> 329babcc-842d-4707-bce7-f47cff6c02b6
+        - !<reference> 85ed8c24-fc1c-4358-a436-6a8de390d2c0
+        - !<reference> 6198c030-8f03-4c11-b8f4-01bbb14cf16d
+        - !<reference> 99aff0bc-3b8d-4414-a521-407417e8ec4e
+        - !<reference> 634cae89-8c53-4526-a011-3d17cba837dd
+        - !<reference> 2526404c-1453-4ac2-9072-fa3ff5572545
+        - !<reference> 85a42d67-0da4-46c9-b1e8-84636b43dd11
+        - !<reference> 3e1f2257-b153-44b5-b4e5-9cbe88392090
       compass: !<MappingBased.AssignableType_1> 03650ff3-9373-4be9-a36f-dc1370ee6646
       headObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
       testPlanet: !<reference.SceneObject> 824f8dac-1ace-4d5d-b27b-342235b4393e
@@ -3937,6 +3994,22 @@
     - !<own> 0b4b0762-0f2b-4eab-b24f-af1632c8e3a2
   Components:
     []
+- !<ScriptComponent/6198c030-8f03-4c11-b8f4-01bbb14cf16d>
+  PrefabRemaps:
+    []
+  Name: CelestialBody
+  Enabled: true
+  ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<RenderMeshVisual/626f9dc0-c068-42cc-871e-fb5033054b57>
   PrefabRemaps:
     []
@@ -4074,6 +4147,22 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<ScriptComponent/634cae89-8c53-4526-a011-3d17cba837dd>
+  PrefabRemaps:
+    []
+  Name: CelestialBody
+  Enabled: true
+  ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/63e86ffe-5d6a-4b26-afd8-cb02b06f0628>
   PrefabRemaps:
     []
@@ -4427,9 +4516,9 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -1.050000, y: -1.050000, z: 0.000000}
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 0.300000, y: 0.300000, z: 0.300000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
     - !<own> ee91eba2-8225-42db-8355-57ff73629361
@@ -4833,6 +4922,22 @@
     []
   Components:
     - !<own> 939ec036-9a55-4ce6-8c32-bd15fbaeecde
+- !<ScriptComponent/85a42d67-0da4-46c9-b1e8-84636b43dd11>
+  PrefabRemaps:
+    []
+  Name: CelestialBody
+  Enabled: true
+  ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/85b06fa7-bd64-4faf-91a9-62653ecfdf1e>
   PrefabRemaps:
     []
@@ -4848,6 +4953,22 @@
     []
   Components:
     - !<own> 5d53237c-bb31-460e-8f90-0ff15f2706f2
+- !<ScriptComponent/85ed8c24-fc1c-4358-a436-6a8de390d2c0>
+  PrefabRemaps:
+    []
+  Name: CelestialBody
+  Enabled: true
+  ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/86bdead3-abcb-4fba-ad3a-7d864c45d0c2>
   PrefabRemaps:
     []
@@ -5528,6 +5649,22 @@
     - !<own> 79ae3ff4-a19e-4249-802a-c0cea95e0a97
   Components:
     []
+- !<ScriptComponent/99aff0bc-3b8d-4414-a521-407417e8ec4e>
+  PrefabRemaps:
+    []
+  Name: CelestialBody
+  Enabled: true
+  ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/9a19c26b-8ec2-48b1-9a45-b525c906a8f6>
   PrefabRemaps:
     []
@@ -6104,17 +6241,18 @@
   PrefabRemaps:
     []
   Name: Mercury
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 15.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
     - !<own> 626f9dc0-c068-42cc-871e-fb5033054b57
+    - !<own> 85ed8c24-fc1c-4358-a436-6a8de390d2c0
 - !<RenderMeshVisual/ab853840-cbad-4d32-943b-1f07c35b5cab>
   PrefabRemaps:
     []
@@ -6372,17 +6510,17 @@
   PrefabRemaps:
     []
   Name: Saturn
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 10.000000, y: 10.000000, z: 10.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 7252ea41-4a3a-41af-8fcf-dec77ef135bb
   Components:
-    []
+    - !<own> 2526404c-1453-4ac2-9072-fa3ff5572545
 - !<SceneObject/b0e095fd-7cba-4218-b80f-88519e67dcf7>
   PrefabRemaps:
     []
@@ -6926,17 +7064,17 @@
   PrefabRemaps:
     []
   Name: Uranus
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 10.000000, y: 10.000000, z: 10.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
     - !<own> ee1c99b5-0630-4472-81fb-a80c6969d5a6
   Components:
-    []
+    - !<own> 85a42d67-0da4-46c9-b1e8-84636b43dd11
 - !<SceneObject/c716dc73-03b9-4d2c-b3ef-48ddcceb2b8d>
   PrefabRemaps:
     []
@@ -7259,7 +7397,7 @@
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
@@ -7305,6 +7443,45 @@
   MaxDistance: 15000.000000
   EnableDirectivityEffect: true
   EnablePositionEffect: true
+- !<RenderMeshVisual/d54b85fe-ee89-419f-8bda-c80a9900849c>
+  PrefabRemaps:
+    []
+  Name: Mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> a9f9513a-795e-4d8c-84e4-6d5e0980d63d
+  Mesh: !<reference> 770995df-5d88-4913-a399-fd715beeab00
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+  RayTracing: !<RayTracingVisualSettings>
+    Reflections:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+      planar:
+        enabled: false
+        roughHarden: -1.000000
+        roughCurve: -1.000000
+    GlobalIllumination:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Shadows:
+      caster: false
+      receiver: false
+      receiverLayers: 1
+    Material: !<reference> 00000000-0000-0000-0000-000000000000
+    HideFromCamera: false
 - !<SceneObject/d54e4d46-2292-4fff-b89c-bb6e951c1742>
   PrefabRemaps:
     []
@@ -7789,7 +7966,7 @@
     - 93307d9f-cfcf-4f33-b35c-383711ab006e: d2b734e8-e661-4025-78f3-0470a56067f0
     - e33d92c5-9495-484e-aef6-8fa30a1e6fd9: fba6b52f-1b1f-4872-564b-d1a1a56f15f8
   Name: CompassRoot
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -7935,17 +8112,18 @@
   PrefabRemaps:
     []
   Name: Neptune
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: -10.500000, y: 10.500000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
     - !<own> aba83e37-3612-4b2a-abc5-1d9a40bafe72
+    - !<own> 3e1f2257-b153-44b5-b4e5-9cbe88392090
 - !<SceneObject/ea011fea-e23e-487e-bdf2-1243ac4b9e95>
   PrefabRemaps:
     []
@@ -8023,9 +8201,9 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -1.500000, y: 0.000000, z: 0.000000}
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 0.300000, y: 0.300000, z: 0.300000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 27141652-be62-4eac-aae0-351bb7d1702d
@@ -8284,17 +8462,18 @@
   PrefabRemaps:
     []
   Name: Venus
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 10.500000, y: 10.500000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
     - !<own> c64c4bd1-2296-4e66-9394-95edc1cc6d08
+    - !<own> 6198c030-8f03-4c11-b8f4-01bbb14cf16d
 - !<SceneObject/f908bf9a-606f-451d-a277-1be2854ba414>
   PrefabRemaps:
     []
