@@ -61,7 +61,7 @@ export class GeoSensorManager extends BaseScriptComponent {
 
     this.repeatUpdateTestPlanet.bind(() => {
       this.updateTestPlanetNorthPosition();
-      this.repeatUpdateTestPlanet.reset(2.0); // every 2 seconds
+      this.repeatUpdateTestPlanet.reset(1.0); // every 2 seconds
     });
   }
 
@@ -72,46 +72,8 @@ export class GeoSensorManager extends BaseScriptComponent {
 
     this.locationService.onNorthAlignedOrientationUpdate.add(
       (northAlignedOrientation) => {
-        this.headingDeg =
-          GeoLocation.getNorthAlignedHeading(northAlignedOrientation);
-        // this.trueNorthVec = MathUtils.computeTrueNorthVec(this.headingDeg);
-        // this.compass.updateTransform(this.headingDeg, this.headObject.getTransform);
-        // this.headObject.getTransform().back
-        // print(this.headingDeg);
-
-        const back = this.headObject.getTransform().back;
-
-        // Project onto global XZ plane
-        const v = new vec3(back.x, 0, back.z);
-
-        const angleRad = this.headingDeg * Math.PI / 180.0;
-
-        const c = Math.cos(angleRad);
-        const s = Math.sin(angleRad);
-
-        // Counterclockwise rotation on XZ plane, viewed from above +Y
-        const northVec = new vec3(
-          v.x * c - v.z * s,
-          0,
-          v.x * s + v.z * c
-        );
-
-        // if (rotated.length < 0.0001) {
-        //   return vec3.zero();
-        // }
-
-        // Normalize safely
-        if (northVec.length > 0.0001) {
-          northVec.normalize();
-        } // TODO: consdider mini-vector, when user looks up
-
-        // const targetPosition = northVec.uniformScale(this.SKY_RADIUS);
-
-        this.targetPosition = this.headObject.getTransform().getWorldPosition().add(
-          northVec.uniformScale(this.SKY_RADIUS)
-        );
-
-        // this.testPlanet.getTransform().setWorldPosition(targetPosition);
+          this.headingDeg = GeoLocation.getNorthAlignedHeading(northAlignedOrientation);
+          print(this.headingDeg);
         }
       );
 
@@ -194,11 +156,38 @@ export class GeoSensorManager extends BaseScriptComponent {
     }
   }
 
+  // Every 1 sec
   private updateTestPlanetNorthPosition() {
+    const vLook = this.headObject.getTransform().back;
+    print("vLook: " + vLook.toString())
+
+    // Project onto XZ plane
+    const vProjected = new vec3(vLook.x, 0, vLook.z);
+    print("vProjected: " + vProjected.toString())
+
+    const headingRad = -this.headingDeg * Math.PI / 180.0;
+
+    const c = Math.cos(headingRad);
+    const s = Math.sin(headingRad);
+
+    // Counterclockwise rotation on XZ plane, viewed from above +Y
+    const vNorth = new vec3(
+      vProjected.x * c - vProjected.z * s,
+      vProjected.y,
+      vProjected.x * s + vProjected.z * c
+    );
+
+    print("vNorth: " + vNorth.toString())
+
+    // const vNorthNormalized = vNorth.normalize();
+    const vNorthNorm = vNorth.normalize();
+
+    this.targetPosition = this.headObject.getTransform().getWorldPosition().add(
+      vNorthNorm.uniformScale(this.SKY_RADIUS)
+    );
+
     if (this.targetPosition) {
         this.testPlanet.getTransform().setWorldPosition(this.targetPosition);
     }
-
-
   }
 }
