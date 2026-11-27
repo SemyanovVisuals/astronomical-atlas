@@ -27,9 +27,11 @@
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
     celestialBodies: false
-    compass: false
+    debug: false
     headObject: false
-    testPlanet: false
+    northMarker: false
+    northSmoothing: false
+    skyRadius: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -41,14 +43,18 @@
   DefaultScriptInputs:
     - celestialBodies: !<MappingBased.AssignableType[]>
         []
-      compass: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
       headObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
-      testPlanet: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      northMarker: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      skyRadius: !<float> 50000.000000
+      northSmoothing: 0.050000
+      debug: false
   ScriptTypes:
     -
       {}
   InputLines:
     - "// @input AssignableType[] celestialBodies"
-    - // @input AssignableType_1 compass
     - // @input SceneObject headObject
-    - // @input SceneObject testPlanet
+    - '// @input SceneObject northMarker {"hint":"Optional debug marker placed at true north on the horizon"}'
+    - '// @input float skyRadius = 50000 {"hint":"Sky sphere radius in cm; keep below the camera far plane"}'
+    - '// @input float northSmoothing = 0.05 {"hint":"Heading filter weight per sample (0..1); lower = smoother, slower"}'
+    - // @input bool debug

@@ -62,7 +62,7 @@
   RenderOrder: 0
   Size: 20.000000
   Near: 1.000000
-  Far: 50000.000000
+  Far: 60000.000000
   Fov: 63.541019
   ClearColor: !<CameraClearColor>
     Mode: None
@@ -1191,8 +1191,8 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -15.000000, z: 0.000000}
-    Rotation: {x: 0.000000, y: -89.965736, z: 0.000000}
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
@@ -1332,12 +1332,12 @@
   Enabled: true
   ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   ScriptInputsDefault:
-    {}
+    bodyName: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      bodyName: ""
   ScriptTypes:
     "":
       {}
@@ -1708,12 +1708,12 @@
   Enabled: true
   ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   ScriptInputsDefault:
-    {}
+    bodyName: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      bodyName: ""
   ScriptTypes:
     "":
       {}
@@ -2390,12 +2390,12 @@
   Enabled: true
   ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   ScriptInputsDefault:
-    {}
+    bodyName: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      bodyName: ""
   ScriptTypes:
     "":
       {}
@@ -2403,17 +2403,18 @@
   PrefabRemaps:
     []
   Name: Moon
-  Enabled: false
+  Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 22.000000, y: 0.000000, z: 0.000000}
-    Rotation: {x: 180.000000, y: 50.000011, z: 180.000000}
-    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
   Components:
     - !<own> de5a2cf9-51df-4876-bd9b-93bcf665f567
+    - !<own> eff516c5-1da0-4185-8aac-a0f0c84168bb
 - !<Text/3e47924a-02e9-40ed-b59c-2fff9349f96f>
   PrefabRemaps:
     []
@@ -3403,7 +3404,9 @@
   Enabled: true
   ScriptAsset: !<reference> e0aa08fc-67a6-49d2-b1c1-8f9c075949b3
   ScriptInputsDefault:
-    {}
+    skyRadius: true
+    northSmoothing: true
+    debug: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -3417,9 +3420,12 @@
         - !<reference> 2526404c-1453-4ac2-9072-fa3ff5572545
         - !<reference> 85a42d67-0da4-46c9-b1e8-84636b43dd11
         - !<reference> 3e1f2257-b153-44b5-b4e5-9cbe88392090
-      compass: !<MappingBased.AssignableType_1> 03650ff3-9373-4be9-a36f-dc1370ee6646
+        - !<reference> eff516c5-1da0-4185-8aac-a0f0c84168bb
       headObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
-      testPlanet: !<reference.SceneObject> 824f8dac-1ace-4d5d-b27b-342235b4393e
+      northMarker: !<reference.SceneObject> 824f8dac-1ace-4d5d-b27b-342235b4393e
+      skyRadius: !<float> 50000.000000
+      northSmoothing: 0.050000
+      debug: false
   ScriptTypes:
     "":
       {}
@@ -4001,12 +4007,12 @@
   Enabled: true
   ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   ScriptInputsDefault:
-    {}
+    bodyName: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      bodyName: ""
   ScriptTypes:
     "":
       {}
@@ -4154,12 +4160,12 @@
   Enabled: true
   ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   ScriptInputsDefault:
-    {}
+    bodyName: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      bodyName: ""
   ScriptTypes:
     "":
       {}
@@ -4847,7 +4853,7 @@
   PrefabRemaps:
     []
   Name: TestPlanet
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: -50000.000000}
@@ -4929,12 +4935,12 @@
   Enabled: true
   ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   ScriptInputsDefault:
-    {}
+    bodyName: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      bodyName: ""
   ScriptTypes:
     "":
       {}
@@ -4960,12 +4966,12 @@
   Enabled: true
   ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   ScriptInputsDefault:
-    {}
+    bodyName: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      bodyName: ""
   ScriptTypes:
     "":
       {}
@@ -5656,12 +5662,12 @@
   Enabled: true
   ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
   ScriptInputsDefault:
-    {}
+    bodyName: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      bodyName: ""
   ScriptTypes:
     "":
       {}
@@ -6244,7 +6250,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 15.000000, z: 0.000000}
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
@@ -8115,7 +8121,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -10.500000, y: 10.500000, z: 0.000000}
+    Position: {x: 0.000000, y: 10.500000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
@@ -8285,6 +8291,22 @@
     - !<own> 1641f3b3-26ea-440c-8748-ef2e3f596ccd
   Components:
     []
+- !<ScriptComponent/eff516c5-1da0-4185-8aac-a0f0c84168bb>
+  PrefabRemaps:
+    []
+  Name: CelestialBody
+  Enabled: true
+  ScriptAsset: !<reference> 9eed9527-f7ab-4f4e-89d0-2635944389d6
+  ScriptInputsDefault:
+    bodyName: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      bodyName: ""
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/f22ae65a-584f-4704-a833-03210b6d726a>
   PrefabRemaps:
     []
@@ -8465,7 +8487,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 10.500000, y: 10.500000, z: 0.000000}
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1000.000000, y: 1000.000000, z: 1000.000000}
     HasSegmentScaleCompensation: false
