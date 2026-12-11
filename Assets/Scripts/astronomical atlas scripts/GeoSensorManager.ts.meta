@@ -31,7 +31,9 @@
     headObject: false
     northMarker: false
     northSmoothing: false
+    simulate: false
     skyRadius: false
+    status: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -47,7 +49,9 @@
       northMarker: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       skyRadius: !<float> 50000.000000
       northSmoothing: 0.050000
+      status: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
       debug: false
+      simulate: None
   ScriptTypes:
     -
       {}
@@ -57,4 +61,6 @@
     - '// @input SceneObject northMarker {"hint":"Optional debug marker placed at true north on the horizon"}'
     - '// @input float skyRadius = 50000 {"hint":"Sky sphere radius in cm; keep below the camera far plane"}'
     - '// @input float northSmoothing = 0.05 {"hint":"Heading filter weight per sample (0..1); lower = smoother, slower"}'
+    - '// @input AssignableType_1 status {"hint":"Panel that tells the user why the sky is not showing"}'
     - // @input bool debug
+    - '// @input string simulate = "None" {"hint":"Testing only: forces a failure at its source. Set back to None before shipping.", "widget":"combobox", "values":[{"label":"None", "value":"None"}, {"label":"No internet", "value":"NoInternet"}, {"label":"Location error", "value":"LocationError"}, {"label":"No fix (shows after 30 s)", "value":"NoFix"}, {"label":"No heading", "value":"NoHeading"}]}'

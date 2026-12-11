@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/324a6d27-44ce-4335-957a-0cf0183a81f2>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 095d7090-7a2a-4c45-bc37-2f1db572c180
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 095d7090-7a2a-4c45-bc37-2f1db572c180
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> cec89a83-f578-4da1-9b08-677f3fcf83d0
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/cec89a83-f578-4da1-9b08-677f3fcf83d0>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 4d62a943-e281-4005-90a7-340db0beb5cf
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    bodyText: false
+    panel: false
+    problemColor: false
+    progressColor: false
+    titleText: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - panel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      titleText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      bodyText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      problemColor: !<Vec4> {x: 1.000000, y: 0.720000, z: 0.300000, w: 1.000000}
+      progressColor: !<Vec4> {x: 0.560000, y: 0.750000, z: 1.000000, w: 1.000000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject panel
+    - // @input Component.Text titleText
+    - // @input Component.Text bodyText
+    - '// @input vec4 problemColor = {1,0.72,0.3,1} {"hint":"Title colour when the user has to do something", "widget":"color"}'
+    - '// @input vec4 progressColor = {0.56,0.75,1,1} {"hint":"Title colour while just waiting", "widget":"color"}'
