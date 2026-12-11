@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/125c22de-6180-43db-9760-83352faee25d>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 48aaf7fc-14d4-4635-9c0f-d4190c3039e7
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 48aaf7fc-14d4-4635-9c0f-d4190c3039e7
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 4fba0e27-6430-4e07-abb6-5f8e15805115
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/4fba0e27-6430-4e07-abb6-5f8e15805115>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: eaa1a2dc-705a-4eb5-9963-97ff297ade9a
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    coneRadius: false
+    maxScale: false
+    outlineColor: false
+    outlineMaterial: false
+    outlineWidth: false
+    sky: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - sky: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+      coneRadius: !<float> 15.000000
+      maxScale: !<float> 2.000000
+      outlineMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      outlineColor: !<Vec4> {x: 1.000000, y: 0.850000, z: 0.300000, w: 1.000000}
+      outlineWidth: 0.150000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input AssignableType sky {"hint":"Supplies the bodies and the head"}'
+    - '// @input float coneRadius = 15 {"hint":"Cone radius in degrees, measured from the look direction"}'
+    - '// @input float maxScale = 2 {"hint":"Size multiplier for a body at the cone centre"}'
+    - '// @input Asset.Material outlineMaterial {"hint":"Outline material with lineWeight/lineColor (SIK TargetOutlineMaterial); a configured copy is used"}'
+    - '// @input vec4 outlineColor = {1,0.85,0.3,1} {"widget":"color"}'
+    - '// @input float outlineWidth = 0.08 {"hint":"Outline thickness as a fraction of the body radius (0.08 = 8%)"}'

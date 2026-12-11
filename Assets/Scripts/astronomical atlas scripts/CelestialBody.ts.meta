@@ -27,6 +27,7 @@
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
     bodyName: false
+    labelPrefab: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -37,8 +38,10 @@
     []
   DefaultScriptInputs:
     - bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
   InputLines:
     - '// @input string bodyName {"hint":"Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune. Empty = scene object name."}'
+    - '// @input Asset.ObjectPrefab labelPrefab {"hint":"Text prefab shown while the body is in view; offset and size are set in the prefab"}'

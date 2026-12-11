@@ -1585,6 +1585,7 @@
   ScriptInputs:
     "":
       bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 676914ee-4ed7-49f3-aff1-6f33bfe82a62
   ScriptTypes:
     "":
       {}
@@ -2044,6 +2045,7 @@
   ScriptInputs:
     "":
       bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 676914ee-4ed7-49f3-aff1-6f33bfe82a62
   ScriptTypes:
     "":
       {}
@@ -2726,6 +2728,7 @@
   ScriptInputs:
     "":
       bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 676914ee-4ed7-49f3-aff1-6f33bfe82a62
   ScriptTypes:
     "":
       {}
@@ -4346,6 +4349,7 @@
   ScriptInputs:
     "":
       bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 676914ee-4ed7-49f3-aff1-6f33bfe82a62
   ScriptTypes:
     "":
       {}
@@ -4499,6 +4503,7 @@
   ScriptInputs:
     "":
       bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 676914ee-4ed7-49f3-aff1-6f33bfe82a62
   ScriptTypes:
     "":
       {}
@@ -4769,6 +4774,29 @@
     - !<own> 1c175c32-03ea-4d24-8be6-33288c578d73
   Components:
     []
+- !<ScriptComponent/6bef65c2-6fa0-4269-9974-0a2628bcf351>
+  PrefabRemaps:
+    []
+  Name: ViewCone
+  Enabled: true
+  ScriptAsset: !<reference> 48aaf7fc-14d4-4635-9c0f-d4190c3039e7
+  ScriptInputsDefault:
+    coneRadius: true
+    maxScale: true
+    outlineColor: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      sky: !<MappingBased.AssignableType> 597426c3-ce22-4e7d-9330-2ee3ee3feacf
+      coneRadius: !<float> 15.000000
+      maxScale: !<float> 2.000000
+      outlineMaterial: !<reference.Material> 7ac80b6c-979a-4a00-a694-099f296be161
+      outlineColor: !<Vec4> {x: 1.000000, y: 0.850000, z: 0.300000, w: 1.000000}
+      outlineWidth: 0.080000
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/6d2a7fa5-f096-498d-b047-8f0ee9b1806f>
   PrefabRemaps:
     []
@@ -5274,6 +5302,7 @@
   ScriptInputs:
     "":
       bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 676914ee-4ed7-49f3-aff1-6f33bfe82a62
   ScriptTypes:
     "":
       {}
@@ -5305,6 +5334,7 @@
   ScriptInputs:
     "":
       bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 676914ee-4ed7-49f3-aff1-6f33bfe82a62
   ScriptTypes:
     "":
       {}
@@ -6001,6 +6031,7 @@
   ScriptInputs:
     "":
       bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 676914ee-4ed7-49f3-aff1-6f33bfe82a62
   ScriptTypes:
     "":
       {}
@@ -6711,6 +6742,7 @@
     []
   Components:
     - !<own> 597426c3-ce22-4e7d-9330-2ee3ee3feacf
+    - !<own> 6bef65c2-6fa0-4269-9974-0a2628bcf351
 - !<Skin/ad60f2dc-8887-47bd-b80d-0e6fa951c61f>
   PrefabRemaps:
     []
@@ -8729,6 +8761,7 @@
   ScriptInputs:
     "":
       bodyName: ""
+      labelPrefab: !<reference.ObjectPrefab> 676914ee-4ed7-49f3-aff1-6f33bfe82a62
   ScriptTypes:
     "":
       {}
